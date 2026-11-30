@@ -11,7 +11,8 @@ class MakeAdmin extends Command
     protected $signature = 'make:admin
                             {name=Admin}
                             {email=admin@example.com}
-                            {password=123123q}';
+                            {password=123123q}
+                            {--operator : Оператор — доступ лише до транзакцій (без редагування й видалення)}';
 
     protected $description = 'Створює адмін-юзера';
 
@@ -30,9 +31,10 @@ class MakeAdmin extends Command
             'name' => $name,
             'email' => $email,
             'password' => Hash::make($password),
-            // 'is_admin' => true, // розкоментуй, якщо у тебе є поле is_admin
+            'role' => $this->option('operator') ? User::ROLE_OPERATOR : User::ROLE_ADMIN,
         ]);
 
-        $this->info("Адмін-юзер {$name} створений! Email: {$email}");
+        $label = $this->option('operator') ? 'Оператор' : 'Адмін-юзер';
+        $this->info("{$label} {$name} створений! Email: {$email}");
     }
 }

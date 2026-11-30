@@ -6,12 +6,15 @@ use App\Filament\Resources\SocialLinkResource\Pages;
 use App\Models\SocialLink;
 use Filament\Forms;
 use Filament\Forms\Form;
+use App\Filament\Concerns\AdminOnly;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 
 class SocialLinkResource extends Resource
 {
+    use AdminOnly;
+
     protected static ?string $model = SocialLink::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-share';

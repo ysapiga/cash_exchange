@@ -30,6 +30,7 @@ class TransactionsRelationManager extends RelationManager
                 Tables\Actions\Action::make('edit')
                     ->label('Редагувати')
                     ->icon('heroicon-m-pencil-square')
+                    ->visible(fn (Transaction $record) => TransactionResource::canEdit($record))
                     ->url(fn (Transaction $record) => TransactionResource::getUrl('edit', ['record' => $record])),
                 Tables\Actions\DeleteAction::make(),
             ]);

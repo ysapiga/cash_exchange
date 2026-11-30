@@ -7,6 +7,7 @@ use App\Filament\Resources\CurrencyResource\RelationManagers;
 use App\Models\Currency;
 use Filament\Forms;
 use Filament\Forms\Form;
+use App\Filament\Concerns\AdminOnly;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -15,6 +16,8 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class CurrencyResource extends Resource
 {
+    use AdminOnly;
+
     protected static ?string $model = Currency::class;
 
     protected static ?int $navigationSort = 10;

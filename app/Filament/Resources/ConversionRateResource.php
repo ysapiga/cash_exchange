@@ -7,6 +7,7 @@ use App\Filament\Resources\ConversionRateResource\RelationManagers;
 use App\Models\ConversionRate;
 use Filament\Forms;
 use Filament\Forms\Form;
+use App\Filament\Concerns\AdminOnly;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -15,6 +16,8 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ConversionRateResource extends Resource
 {
+    use AdminOnly;
+
     protected static ?string $model = ConversionRate::class;
 
     protected static ?int $navigationSort = 30;

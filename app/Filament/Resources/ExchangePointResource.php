@@ -6,12 +6,15 @@ use App\Filament\Resources\ExchangePointResource\Pages;
 use App\Models\ExchangePoint;
 use Filament\Forms;
 use Filament\Forms\Form;
+use App\Filament\Concerns\AdminOnly;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
 
 class ExchangePointResource extends Resource
 {
+    use AdminOnly;
+
     protected static ?string $model = ExchangePoint::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-map-pin';

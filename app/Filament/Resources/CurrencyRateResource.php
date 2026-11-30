@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources;
 
+use App\Filament\Concerns\AdminOnly;
 use App\Filament\Resources\CurrencyRateResource\Pages;
 use App\Models\CurrencyRate;
 use App\Services\NbuRates;
@@ -17,6 +18,8 @@ use Illuminate\Support\Facades\DB;
 
 class CurrencyRateResource extends Resource
 {
+    use AdminOnly;
+
     protected static ?string $model = CurrencyRate::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-currency-dollar';

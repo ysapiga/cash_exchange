@@ -7,6 +7,7 @@ use App\Filament\Resources\ContactRequestResource\RelationManagers;
 use App\Models\ContactRequest;
 use Filament\Forms;
 use Filament\Forms\Form;
+use App\Filament\Concerns\AdminOnly;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -15,6 +16,8 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ContactRequestResource extends Resource
 {
+    use AdminOnly;
+
     protected static ?string $model = ContactRequest::class;
 
     protected static ?int $navigationSort = 40;
