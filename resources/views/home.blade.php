@@ -52,11 +52,6 @@
                 <h1 class="font-display font-extrabold text-[30px] sm:text-[40px] md:text-[48px] leading-[1.05] tracking-[-0.035em]">
                     Інформаційний портал<br><span class="text-lime">курсів обміну валют</span>
                 </h1>
-                <p class="max-w-[480px] text-base md:text-[19px] leading-relaxed text-muted">
-                    Курси купівлі та продажу на сьогодні, прямі конвертації між валютами
-                    @if($exchangePoints->isNotEmpty()) і {{ $exchangePoints->count() }} {{ trans_choice('пункт|пункти|пунктів', $exchangePoints->count(), [], 'uk') }} обміну в місті@endif.
-                    Порахуйте суму онлайн і приходьте.
-                </p>
 
                 @if($featured->isNotEmpty())
                 <div class="hidden sm:grid grid-cols-2 gap-4 max-w-[520px]">
@@ -408,9 +403,14 @@
                         $from = $rate->currencyFrom->currency_code;
                         $to   = $rate->currencyTo->currency_code;
                         $fromIsLarger = ($uahByCode[$from] ?? 0) >= ($uahByCode[$to] ?? 0);
-                        $big   = $fromIsLarger ? $from : $to;
-                        $small = $fromIsLarger ? $to : $from;
                         $value = $trimRate($rate->conversion_rate);
+                        // Курс зберігається як «скільки меншої валюти за 1 більшу», а підпис
+                        // читається в напрямку картки (1 $from = ? $to), тож для меншої
+                        // валюти беремо обернений курс з ~4 значущими цифрами.
+                        $inverse = (float) $rate->conversion_rate > 0 ? 1 / (float) $rate->conversion_rate : 0;
+                        $perFrom = $fromIsLarger || ! $inverse
+                            ? $value
+                            : $trimRate(round($inverse, max(2, 3 - (int) floor(log10($inverse)))));
                     @endphp
                     <div class="bg-white border border-paper-line rounded-2xl md:rounded-[20px] p-3.5 md:p-[22px] flex flex-col gap-2 md:gap-4">
                         <div class="flex items-center gap-1.5 md:gap-2.5 font-display font-bold text-xs md:text-[15px]">
@@ -419,7 +419,7 @@
                             <span>{{ $to }}</span>
                         </div>
                         <div class="font-display font-extrabold text-2xl md:text-[34px] tracking-tight tabular-nums">{{ $value }}</div>
-                        <div class="text-xs md:text-[13px] text-paper-muted font-semibold tabular-nums md:pt-3 md:border-t md:border-[#E6EAE0]">1 {{ $big }} = {{ $value }} {{ $small }}</div>
+                        <div class="text-xs md:text-[13px] text-paper-muted font-semibold tabular-nums md:pt-3 md:border-t md:border-[#E6EAE0]">1 {{ $from }} = {{ $perFrom }} {{ $to }}</div>
                     </div>
                 @endforeach
             </div>
