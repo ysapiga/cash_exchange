@@ -83,6 +83,10 @@ class CustomersResource extends Resource
                     ->label('Дата народження')
                     ->date('Y-m-d') // тут формат дати
                     ->sortable(),
+                TextColumn::make('transactions_count')
+                    ->label('Транзакцій')
+                    ->counts('transactions')
+                    ->sortable(),
                 TextColumn::make('note')->label('Примітка'),
             ])
             ->filters([
