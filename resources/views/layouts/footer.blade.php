@@ -5,7 +5,7 @@
             <img src="{{ asset('images/cash_new_without_background.png') }}" alt="Cash47" class="w-14 h-14 object-contain">
             <div>
                 <div class="font-display font-bold text-xl">Cash<span class="text-lime">47</span></div>
-                <div class="text-sm text-muted">Обмін валют, Мукачево</div>
+                <div class="text-sm text-muted">Обмін валют</div>
             </div>
         </div>
 
@@ -27,6 +27,6 @@
     </div>
 
     <div class="max-w-[1200px] mx-auto px-4 md:px-6 pt-5 pb-8 border-t border-[#1C2232] text-[13px] text-[#8E97AA]">
-        © {{ date('Y') }} Cash47 — Обмін валют Мукачево
+        © {{ date('Y') }} Cash47 — Обмін валют
     </div>
 </footer>
